@@ -1,0 +1,1446 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Sintia Tërshana — Legal Professional</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500&family=DM+Mono:wght@400&display=swap" rel="stylesheet"/>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bg: #0e0f11;
+    --surface: #141518;
+    --card: #1a1c20;
+    --border: rgba(255,255,255,0.08);
+    --gold: #c9a96e;
+    --gold-light: #dfc08a;
+    --cream: #f0ead8;
+    --text: #d8d2c4;
+    --muted: #7a7670;
+    --white: #ffffff;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 300;
+    line-height: 1.7;
+    overflow-x: hidden;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 22px 48px;
+    background: rgba(14,15,17,0.85);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+  }
+  .nav-logo {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.1rem;
+    letter-spacing: 0.12em;
+    color: var(--gold);
+    text-transform: uppercase;
+  }
+  .nav-links { display: flex; gap: 36px; list-style: none; }
+  .nav-links a {
+    color: var(--muted);
+    text-decoration: none;
+    font-size: 0.78rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--cream); }
+  .nav-right { display: flex; align-items: center; gap: 14px; }
+  .nav-linkedin {
+    display: flex; align-items: center; gap: 7px;
+    color: var(--muted);
+    text-decoration: none;
+    font-size: 0.75rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    border: 1px solid var(--border);
+    padding: 8px 16px;
+    transition: all 0.2s;
+  }
+  .nav-linkedin:hover { border-color: var(--gold); color: var(--gold); }
+  .nav-linkedin svg { flex-shrink: 0; }
+  .nav-cta {
+    border: 1px solid var(--gold);
+    color: var(--gold);
+    padding: 8px 22px;
+    font-size: 0.75rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    text-decoration: none;
+    transition: all 0.2s;
+  }
+  .nav-cta:hover { background: var(--gold); color: var(--bg); }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero-left {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 140px 64px 80px;
+    position: relative;
+    z-index: 2;
+  }
+  .hero-eyebrow {
+    font-size: 0.72rem;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 28px;
+  }
+  .hero-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(3.2rem, 6vw, 5.6rem);
+    font-weight: 300;
+    line-height: 1.0;
+    color: var(--white);
+    margin-bottom: 28px;
+  }
+  .hero-name em {
+    font-style: italic;
+    color: var(--gold-light);
+  }
+  .hero-tagline {
+    font-size: 0.95rem;
+    color: var(--muted);
+    max-width: 380px;
+    line-height: 1.8;
+    margin-bottom: 48px;
+  }
+  .hero-stats {
+    display: flex; gap: 40px; margin-bottom: 52px;
+  }
+  .stat-val {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2rem;
+    color: var(--gold);
+    font-weight: 300;
+    display: block;
+    line-height: 1;
+  }
+  .stat-label {
+    font-size: 0.72rem;
+    letter-spacing: 0.08em;
+    color: var(--muted);
+    text-transform: uppercase;
+    margin-top: 6px;
+  }
+  .hero-actions { display: flex; gap: 16px; align-items: center; }
+  .btn-primary {
+    background: var(--gold);
+    color: var(--bg);
+    padding: 14px 32px;
+    font-size: 0.8rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    text-decoration: none;
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 500;
+    transition: background 0.2s;
+  }
+  .btn-primary:hover { background: var(--gold-light); }
+  .btn-download {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: none;
+    border: 1px solid var(--border);
+    color: var(--text);
+    padding: 14px 28px;
+    font-size: 0.8rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    text-decoration: none;
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 400;
+    transition: border-color 0.2s, color 0.2s;
+    cursor: pointer;
+  }
+  .btn-download:hover { border-color: var(--gold); color: var(--gold); }
+  .btn-linkedin-hero {
+    display: inline-flex; align-items: center; gap: 8px;
+    color: var(--muted);
+    font-size: 0.8rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+  .btn-linkedin-hero:hover { color: var(--gold); }
+
+  .hero-right {
+    position: relative;
+    overflow: hidden;
+  }
+  .hero-right::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: linear-gradient(to right, var(--bg) 0%, transparent 30%);
+    z-index: 1;
+  }
+  .hero-right img {
+    width: 100%; height: 100%;
+    object-fit: cover;
+    object-position: center top;
+    filter: grayscale(20%) brightness(0.75);
+  }
+  .hero-img-placeholder {
+    width: 100%; height: 100%;
+    background: linear-gradient(135deg, #1a1c20 0%, #242629 50%, #1a1c20 100%);
+    display: flex; align-items: center; justify-content: center;
+    flex-direction: column; gap: 16px;
+  }
+  .hero-img-placeholder svg { opacity: 0.15; }
+  .placeholder-text {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 0.85rem;
+    color: var(--muted);
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+  }
+
+  /* SECTION LAYOUT */
+  section { padding: 100px 0; }
+  .container { max-width: 1120px; margin: 0 auto; padding: 0 48px; }
+
+  .section-label {
+    font-size: 0.7rem;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 16px;
+  }
+  .section-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2rem, 3.5vw, 3rem);
+    font-weight: 300;
+    color: var(--white);
+    line-height: 1.15;
+    margin-bottom: 56px;
+  }
+  .section-title em { font-style: italic; color: var(--gold-light); }
+
+  hr.divider {
+    border: none;
+    border-top: 1px solid var(--border);
+    margin: 0;
+  }
+
+  /* ABOUT */
+  #about { background: var(--surface); }
+  .about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: start;
+  }
+  .about-text p {
+    font-size: 1.05rem;
+    color: var(--text);
+    line-height: 1.85;
+    margin-bottom: 20px;
+  }
+  .contact-list { margin-top: 36px; display: flex; flex-direction: column; gap: 14px; }
+  .contact-item {
+    display: flex; align-items: center; gap: 14px;
+    font-size: 0.88rem;
+  }
+  .contact-icon {
+    width: 36px; height: 36px;
+    border: 1px solid var(--border);
+    display: flex; align-items: center; justify-content: center;
+    color: var(--gold); flex-shrink: 0;
+    font-size: 0.85rem;
+  }
+  .contact-val { color: var(--cream); }
+  .contact-lbl { color: var(--muted); font-size: 0.72rem; letter-spacing: 0.08em; text-transform: uppercase; }
+
+  .skills-block { display: flex; flex-direction: column; gap: 12px; }
+  .skill-tag {
+    border: 1px solid var(--border);
+    padding: 10px 18px;
+    font-size: 0.82rem;
+    color: var(--text);
+    letter-spacing: 0.04em;
+    transition: border-color 0.2s, color 0.2s;
+    cursor: default;
+  }
+  .skill-tag:hover { border-color: var(--gold); color: var(--gold); }
+
+  /* EXPERIENCE & EDUCATION — TIMELINE */
+  #experience { background: var(--bg); }
+  #education { background: var(--surface); }
+
+  .timeline { position: relative; padding-left: 32px; }
+  .timeline::before {
+    content: '';
+    position: absolute; left: 0; top: 0; bottom: 0;
+    width: 1px;
+    background: var(--border);
+  }
+  .tl-item {
+    position: relative;
+    margin-bottom: 56px;
+    padding-left: 36px;
+  }
+  .tl-item:last-child { margin-bottom: 0; }
+  .tl-dot {
+    position: absolute;
+    left: -38px; top: 6px;
+    width: 12px; height: 12px;
+    border: 2px solid var(--gold);
+    background: var(--bg);
+    border-radius: 50%;
+  }
+  #education .tl-dot { background: var(--surface); }
+  .tl-date {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.72rem;
+    color: var(--gold);
+    letter-spacing: 0.06em;
+    margin-bottom: 10px;
+  }
+  .tl-org {
+    font-size: 0.75rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 8px;
+  }
+  .tl-role {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.45rem;
+    color: var(--white);
+    font-weight: 400;
+    margin-bottom: 6px;
+    line-height: 1.2;
+  }
+  .tl-location {
+    font-size: 0.75rem;
+    color: var(--muted);
+    margin-bottom: 16px;
+    letter-spacing: 0.04em;
+  }
+  .tl-bullets { list-style: none; display: flex; flex-direction: column; gap: 8px; }
+  .tl-bullets li {
+    font-size: 0.88rem;
+    color: var(--text);
+    padding-left: 18px;
+    position: relative;
+    line-height: 1.7;
+  }
+  .tl-bullets li::before {
+    content: '—';
+    position: absolute; left: 0;
+    color: var(--gold);
+    font-size: 0.8rem;
+  }
+  .tl-badge-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px;
+    margin-top: 16px;
+  }
+  .tl-badge {
+    display: inline-block;
+    background: rgba(201,169,110,0.1);
+    border: 1px solid rgba(201,169,110,0.25);
+    color: var(--gold);
+    font-size: 0.7rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 4px 12px;
+  }
+
+  /* MOOT COURT */
+  #mootcourt { background: var(--bg); }
+  .moot-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+  }
+  .moot-card {
+    border: 1px solid var(--border);
+    padding: 32px;
+    transition: border-color 0.25s, transform 0.25s;
+    position: relative;
+    overflow: hidden;
+  }
+  .moot-card::before {
+    content: '';
+    position: absolute; top: 0; left: 0; right: 0;
+    height: 2px;
+    background: linear-gradient(to right, var(--gold), transparent);
+    opacity: 0;
+    transition: opacity 0.25s;
+  }
+  .moot-card:hover { border-color: rgba(201,169,110,0.4); transform: translateY(-3px); }
+  .moot-card:hover::before { opacity: 1; }
+  .moot-year {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.7rem;
+    color: var(--gold);
+    margin-bottom: 14px;
+  }
+  .moot-role {
+    font-size: 0.7rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 10px;
+  }
+  .moot-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.2rem;
+    color: var(--white);
+    font-weight: 400;
+    line-height: 1.3;
+    margin-bottom: 14px;
+  }
+  .moot-desc {
+    font-size: 0.83rem;
+    color: var(--text);
+    line-height: 1.75;
+  }
+
+  /* LANGUAGES */
+  #languages { background: var(--surface); }
+  .lang-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 24px;
+  }
+  .lang-card {
+    border: 1px solid var(--border);
+    padding: 28px 24px;
+  }
+  .lang-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.4rem;
+    color: var(--white);
+    margin-bottom: 6px;
+  }
+  .lang-level {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.7rem;
+    color: var(--gold);
+    letter-spacing: 0.1em;
+    margin-bottom: 18px;
+  }
+  .lang-skills { display: flex; flex-direction: column; gap: 8px; }
+  .lang-skill-row { display: flex; justify-content: space-between; align-items: center; }
+  .lang-skill-name { font-size: 0.73rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.06em; }
+  .lang-skill-bar {
+    flex: 1; height: 2px; background: var(--border);
+    margin: 0 12px; position: relative;
+  }
+  .lang-skill-fill {
+    position: absolute; left: 0; top: 0; height: 100%;
+    background: var(--gold);
+  }
+  .lang-skill-val {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.65rem;
+    color: var(--gold);
+    min-width: 20px;
+    text-align: right;
+  }
+
+  /* EXTRAS */
+  #extras { background: var(--bg); }
+  .extras-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+  }
+  .extra-card {
+    border: 1px solid var(--border);
+    padding: 28px;
+    transition: border-color 0.2s;
+  }
+  .extra-card:hover { border-color: rgba(201,169,110,0.35); }
+  .extra-date {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.68rem; color: var(--gold); margin-bottom: 12px;
+  }
+  .extra-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.1rem; color: var(--white);
+    font-weight: 400; margin-bottom: 12px; line-height: 1.3;
+  }
+  .extra-desc { font-size: 0.82rem; color: var(--text); line-height: 1.7; }
+
+  /* FOOTER */
+  footer {
+    background: var(--surface);
+    border-top: 1px solid var(--border);
+    padding: 56px 48px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .footer-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.3rem;
+    color: var(--gold);
+    letter-spacing: 0.08em;
+  }
+  .footer-links { display: flex; gap: 28px; }
+  .footer-links a {
+    font-size: 0.75rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--muted);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+  .footer-links a:hover { color: var(--cream); }
+  .footer-contact { font-size: 0.82rem; color: var(--muted); }
+  .footer-contact a { color: var(--gold); text-decoration: none; }
+
+  /* CURRICULUM EXPAND */
+  .curriculum-toggle {
+    display: inline-flex; align-items: center; gap: 10px;
+    background: none; border: 1px solid var(--border);
+    color: var(--gold); cursor: pointer;
+    padding: 9px 18px; font-size: 0.76rem;
+    letter-spacing: 0.1em; text-transform: uppercase;
+    font-family: 'DM Sans', sans-serif;
+    transition: border-color 0.2s, background 0.2s;
+  }
+  .curriculum-toggle:hover { border-color: var(--gold); background: rgba(201,169,110,0.06); }
+  .curriculum-toggle .arrow {
+    display: inline-block; transition: transform 0.3s;
+    font-size: 0.7rem;
+  }
+  .curriculum-toggle.open .arrow { transform: rotate(180deg); }
+
+  .curriculum-panel {
+    max-height: 0; overflow: hidden;
+    transition: max-height 0.45s ease, opacity 0.35s ease;
+    opacity: 0;
+  }
+  .curriculum-panel.open { max-height: 1200px; opacity: 1; }
+
+  .curriculum-inner {
+    margin-top: 24px;
+    border: 1px solid var(--border);
+    padding: 28px 32px;
+    background: rgba(255,255,255,0.02);
+  }
+  .curriculum-inner h4 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1rem; color: var(--white);
+    font-weight: 400; margin-bottom: 16px;
+    letter-spacing: 0.04em;
+  }
+  .curriculum-year {
+    margin-bottom: 28px;
+  }
+  .curriculum-year:last-child { margin-bottom: 0; }
+  .curriculum-year-label {
+    font-size: 0.68rem; letter-spacing: 0.18em;
+    text-transform: uppercase; color: var(--gold);
+    margin-bottom: 12px; padding-bottom: 8px;
+    border-bottom: 1px solid var(--border);
+  }
+  .course-list { display: flex; flex-direction: column; gap: 6px; }
+  .course-item {
+    display: flex; justify-content: space-between; align-items: baseline;
+    font-size: 0.83rem; color: var(--text); padding: 6px 0;
+    border-bottom: 1px solid rgba(255,255,255,0.04);
+  }
+  .course-item:last-child { border-bottom: none; }
+  .course-name { flex: 1; }
+  .course-ec {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.68rem; color: var(--muted);
+    margin-left: 16px; white-space: nowrap;
+  }
+  .curriculum-note {
+    margin-top: 16px; font-size: 0.78rem;
+    color: var(--muted); line-height: 1.6;
+    padding-top: 14px; border-top: 1px solid var(--border);
+  }
+  .curriculum-note a { color: var(--gold); text-decoration: none; }
+  .curriculum-note a:hover { text-decoration: underline; }
+
+  /* HAMBURGER */
+  .nav-hamburger {
+    display: none;
+    flex-direction: column;
+    gap: 5px;
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 4px;
+  }
+  .nav-hamburger span {
+    display: block;
+    width: 22px; height: 1.5px;
+    background: var(--gold);
+    transition: all 0.3s;
+    transform-origin: center;
+  }
+  .nav-hamburger.open span:nth-child(1) { transform: translateY(6.5px) rotate(45deg); }
+  .nav-hamburger.open span:nth-child(2) { opacity: 0; }
+  .nav-hamburger.open span:nth-child(3) { transform: translateY(-6.5px) rotate(-45deg); }
+
+  /* MOBILE MENU DRAWER */
+  .mobile-menu {
+    display: none;
+    position: fixed;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: rgba(10,11,13,0.98);
+    z-index: 99;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.3s;
+  }
+  .mobile-menu.open {
+    opacity: 1;
+    pointer-events: all;
+  }
+  .mobile-menu a {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2.4rem;
+    font-weight: 300;
+    color: var(--text);
+    text-decoration: none;
+    padding: 16px 0;
+    letter-spacing: 0.04em;
+    transition: color 0.2s;
+    display: block;
+    text-align: center;
+  }
+  .mobile-menu a:hover { color: var(--gold); }
+  .mobile-menu-actions {
+    margin-top: 40px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 16px;
+  }
+  .mobile-menu-actions a {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.8rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--gold);
+    padding: 10px 28px;
+    border: 1px solid rgba(201,169,110,0.4);
+    text-decoration: none;
+  }
+
+  /* CONTACT MODAL */
+  .modal-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.75);
+    backdrop-filter: blur(6px);
+    z-index: 200;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+  }
+  .modal-overlay.open { display: flex; }
+  .modal {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    width: 100%;
+    max-width: 520px;
+    padding: 48px;
+    position: relative;
+    animation: modalIn 0.3s ease;
+  }
+  @keyframes modalIn {
+    from { opacity: 0; transform: translateY(16px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  .modal-close {
+    position: absolute; top: 20px; right: 24px;
+    background: none; border: none;
+    color: var(--muted); font-size: 1.4rem;
+    cursor: pointer; line-height: 1;
+    transition: color 0.2s;
+  }
+  .modal-close:hover { color: var(--cream); }
+  .modal-label {
+    font-size: 0.68rem; letter-spacing: 0.22em;
+    text-transform: uppercase; color: var(--gold);
+    margin-bottom: 12px;
+  }
+  .modal-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.8rem; color: var(--white);
+    font-weight: 300; margin-bottom: 32px;
+    line-height: 1.2;
+  }
+  .modal-options { display: flex; flex-direction: column; gap: 14px; }
+  .modal-option {
+    display: flex; align-items: center; gap: 18px;
+    border: 1px solid var(--border);
+    padding: 18px 22px;
+    text-decoration: none;
+    color: var(--text);
+    transition: border-color 0.2s, background 0.2s;
+  }
+  .modal-option:hover { border-color: var(--gold); background: rgba(201,169,110,0.04); }
+  .modal-option-icon {
+    width: 40px; height: 40px; flex-shrink: 0;
+    border: 1px solid var(--border);
+    display: flex; align-items: center; justify-content: center;
+    color: var(--gold); font-size: 1rem;
+  }
+  .modal-option-text { flex: 1; }
+  .modal-option-label {
+    font-size: 0.68rem; letter-spacing: 0.1em;
+    text-transform: uppercase; color: var(--muted);
+    margin-bottom: 3px;
+  }
+  .modal-option-val {
+    font-size: 0.9rem; color: var(--cream);
+  }
+  .modal-option-arrow { color: var(--muted); font-size: 0.85rem; }
+
+  /* RESPONSIVE */
+  @media (max-width: 900px) {
+    nav { padding: 16px 20px; }
+    .nav-links { display: none; }
+    .nav-linkedin { display: none; }
+    .nav-hamburger { display: flex; }
+    .mobile-menu { display: flex; }
+
+    .hero { grid-template-columns: 1fr; min-height: auto; padding-top: 0; }
+    .hero-right { display: none; }
+    .hero-left { padding: 110px 24px 60px; }
+    .hero-tagline { max-width: 100%; }
+    .hero-stats { flex-wrap: wrap; gap: 20px; }
+    .hero-actions { flex-wrap: wrap; gap: 12px; }
+    .btn-primary, .btn-download { padding: 12px 22px; font-size: 0.75rem; }
+
+    section { padding: 64px 0; }
+    .container { padding: 0 20px; }
+
+    .about-grid { grid-template-columns: 1fr; gap: 40px; }
+    .moot-grid { grid-template-columns: 1fr; }
+    .lang-grid { grid-template-columns: 1fr 1fr; }
+    .extras-grid { grid-template-columns: 1fr; }
+
+    .section-title { margin-bottom: 36px; }
+    .timeline { padding-left: 20px; }
+    .tl-item { padding-left: 24px; }
+    .tl-dot { left: -26px; }
+    .curriculum-inner { padding: 20px; }
+    .tl-badge-row { flex-wrap: wrap; gap: 10px; }
+
+    footer {
+      flex-direction: column;
+      gap: 20px;
+      text-align: center;
+      padding: 40px 20px;
+    }
+    .footer-links { flex-wrap: wrap; justify-content: center; gap: 16px; }
+
+    .modal { padding: 32px 24px; }
+    .modal-title { font-size: 1.5rem; margin-bottom: 24px; }
+  }
+
+  @media (max-width: 480px) {
+    .hero-name { font-size: 3rem; }
+    .lang-grid { grid-template-columns: 1fr; }
+    .nav-right .nav-cta { font-size: 0.7rem; padding: 7px 14px; }
+    .hero-actions { flex-direction: column; align-items: flex-start; }
+    .btn-download, .btn-linkedin-hero { width: 100%; justify-content: center; }
+    .btn-primary { width: 100%; text-align: center; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">S. Tërshana</div>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#education">Education</a></li>
+    <li><a href="#mootcourt">Advocacy</a></li>
+    <li><a href="#languages">Skills</a></li>
+  </ul>
+  <div class="nav-right">
+    <a href="https://www.linkedin.com/in/sintia-tershana-756707328/" target="_blank" class="nav-linkedin">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor">
+        <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/>
+      </svg>
+      LinkedIn
+    </a>
+    <button class="nav-cta" onclick="openModal()">Get in Touch</button>
+    <button class="nav-hamburger" id="hamburger" onclick="toggleMenu()" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-left">
+    <p class="hero-eyebrow">Legal Professional · International Law</p>
+    <h1 class="hero-name">Sintia<br><em>Tërshana</em></h1>
+    <p class="hero-tagline">LL.M. graduate in International Commercial Law with a focus on cross-border transactions, private international law, and EU regulatory frameworks.</p>
+    <div class="hero-stats">
+      <div>
+        <span class="stat-val">LL.M.</span>
+        <span class="stat-label">Groningen</span>
+      </div>
+      <div>
+        <span class="stat-val">5+</span>
+        <span class="stat-label">Studying years</span>
+      </div>
+      <div>
+        <span class="stat-val">4</span>
+        <span class="stat-label">Languages</span>
+      </div>
+    </div>
+    <div class="hero-actions">
+      <a href="#experience" class="btn-primary">View Experience</a>
+      <a href="Tershana_CV.pdf" download="Sintia_Tershana_CV.pdf" class="btn-download">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+          <polyline points="7 10 12 15 17 10"/>
+          <line x1="12" y1="15" x2="12" y2="3"/>
+        </svg>
+        Download CV
+      </a>
+      <a href="https://www.linkedin.com/in/sintia-tershana-756707328/" target="_blank" class="btn-linkedin-hero">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor">
+          <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/>
+        </svg>
+        LinkedIn
+      </a>
+    </div>
+  </div>
+  <div class="hero-right">
+    <!-- Replace the src below with the actual image path if hosting locally -->
+    <img src="images/SintiaCV.jpg" alt="Sintia Tërshana"
+      onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
+    <div class="hero-img-placeholder" style="display:none;">
+      <svg width="80" height="80" viewBox="0 0 80 80" fill="none">
+        <circle cx="40" cy="30" r="18" stroke="#c9a96e" stroke-width="1.5"/>
+        <path d="M10 74c0-16.569 13.431-30 30-30s30 13.431 30 30" stroke="#c9a96e" stroke-width="1.5"/>
+      </svg>
+      <span class="placeholder-text">Photo — Sintia Tërshana</span>
+    </div>
+  </div>
+</section>
+
+<hr class="divider"/>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="container">
+    <p class="section-label">Profile</p>
+    <h2 class="section-title">International lawyer with<br><em>a European perspective</em></h2>
+    <div class="about-grid">
+      <div class="about-text">
+        <p>Sintia is an Albanian-born legal professional who completed her LL.B. and LL.M. at the University of Groningen (Netherlands), specialising in international and European law with a particular emphasis on private international law, cross-border transactions, and EU regulatory frameworks.</p>
+        <p>Her academic and professional journey spans the Netherlands, Albania, Slovenia, and Bosnia and Herzegovina — giving her a genuinely cross-cultural perspective on law and policy. She is a trained moot court advocate, a published note-taker coordinator, and an experienced legal trainee.</p>
+        <div class="contact-list">
+          <div class="contact-item">
+            <div class="contact-icon">✉</div>
+            <div>
+              <div class="contact-lbl">Email</div>
+              <div class="contact-val">sintia.tershana@gmail.com</div>
+            </div>
+          </div>
+          <div class="contact-item">
+            <div class="contact-icon">☎</div>
+            <div>
+              <div class="contact-lbl">Phone</div>
+              <div class="contact-val">(+31) 634413686</div>
+            </div>
+          </div>
+          <div class="contact-item">
+            <div class="contact-icon">⊕</div>
+            <div>
+              <div class="contact-lbl">Nationality</div>
+              <div class="contact-val">Albanian</div>
+            </div>
+          </div>
+          <div class="contact-item">
+            <div class="contact-icon">◎</div>
+            <div>
+              <div class="contact-lbl">Date of Birth</div>
+              <div class="contact-val">08 November 2000</div>
+            </div>
+          </div>
+          <div class="contact-item">
+            <div class="contact-icon">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/>
+              </svg>
+            </div>
+            <div>
+              <div class="contact-lbl">LinkedIn</div>
+              <div class="contact-val"><a href="https://www.linkedin.com/in/sintia-tershana-756707328/" target="_blank" style="color:var(--gold);text-decoration:none;">sintia-tershana-756707328 ↗</a></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div>
+        <p class="section-label" style="margin-bottom: 20px;">Core Competencies</p>
+        <div class="skills-block">
+          <div class="skill-tag">Analytical &amp; Critical Thinking</div>
+          <div class="skill-tag">Legal Research &amp; Writing</div>
+          <div class="skill-tag">Contract Drafting &amp; Review</div>
+          <div class="skill-tag">Cross-border Transactions</div>
+          <div class="skill-tag">EU &amp; International Regulatory Frameworks</div>
+          <div class="skill-tag">Oral Advocacy &amp; Pleading</div>
+          <div class="skill-tag">Teamwork &amp; Networking</div>
+          <div class="skill-tag">Eur-LEX · Westlaw International</div>
+          <div class="skill-tag">Microsoft Office · Social Media · Design Tools</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="divider"/>
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <div class="container">
+    <p class="section-label">Career</p>
+    <h2 class="section-title">Work <em>Experience</em></h2>
+    <div class="timeline">
+
+      <div class="tl-item">
+        <div class="tl-dot"></div>
+        <div class="tl-date">Oct 2025 — Dec 2025</div>
+        <div class="tl-org">ONE Albania Shpk</div>
+        <div class="tl-role">Legal Intern</div>
+        <div class="tl-location">Tirana, Albania</div>
+        <ul class="tl-bullets">
+          <li>Conducted in-depth legal research on telecommunications law, with a focus on the European Electronic Communications Code and EU Roaming Regulations.</li>
+          <li>Analysed the implementation of the 'Roam Like at Home' regime across Western Balkan economies, including its regulatory and market implications.</li>
+          <li>Researched the prospective extension of the EU 'Roam Like at Home' framework to Moldova, Ukraine, and Albania, assessing legal alignment and policy challenges.</li>
+          <li>Strengthened legal drafting and analytical capabilities through the preparation of structured legal analyses and research reports.</li>
+        </ul>
+        <span class="tl-badge">Telecommunications Law · EU Regulatory</span>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-dot"></div>
+        <div class="tl-date">Jul 2023 — Sep 2025</div>
+        <div class="tl-org">PRIAM Attorneys &amp; Counselor at Law</div>
+        <div class="tl-role">Legal Trainee</div>
+        <div class="tl-location">Hybrid</div>
+        <ul class="tl-bullets">
+          <li>Reviewed, drafted, and revised contracts and a range of legal documents, ensuring accuracy and compliance with applicable laws.</li>
+          <li>Supported case preparation by organising legal files, managing documentation, and assisting with client correspondence.</li>
+          <li>Conducted comprehensive and well-structured legal research to support case strategy and legal analysis.</li>
+        </ul>
+        <span class="tl-badge">Contract Drafting · Legal Research</span>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-dot"></div>
+        <div class="tl-date">Jul 2022 — Aug 2022</div>
+        <div class="tl-org">Regional Cooperation Council</div>
+        <div class="tl-role">Political Intern</div>
+        <div class="tl-location">Sarajevo, Bosnia and Herzegovina</div>
+        <ul class="tl-bullets">
+          <li>Conducted research and drafted reports on legal and policy issues affecting Western Balkans economies, including mutual legal assistance, depopulation trends, and energy transition.</li>
+          <li>Contributed to a regional project enhancing legal cooperation by analysing policy implications related to agreements on the mobility of people and professionals in the Western Balkans.</li>
+        </ul>
+        <span class="tl-badge">Policy Research · Western Balkans</span>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<hr class="divider"/>
+
+<!-- EDUCATION -->
+<section id="education">
+  <div class="container">
+    <p class="section-label">Academic Background</p>
+    <h2 class="section-title">Education &amp; <em>Training</em></h2>
+    <div class="timeline">
+
+      <div class="tl-item">
+        <div class="tl-dot"></div>
+        <div class="tl-date">Sep 2024 — Jul 2025</div>
+        <div class="tl-org">University of Groningen</div>
+        <div class="tl-role">LL.M. in International Commercial Law</div>
+        <div class="tl-location">Groningen, Netherlands · EQF Level 7</div>
+        <ul class="tl-bullets">
+          <li>Specialised in private international law, with a focus on cross-border transactions and contract drafting.</li>
+          <li>Developed strong analytical and research skills through the examination of complex legal issues within a comparative legal framework.</li>
+        </ul>
+        <div class="tl-badge-row">
+          <span class="tl-badge">Master's Degree · EQF 7</span>
+          <button class="curriculum-toggle" onclick="toggleCurriculum(this)">
+            View Full Curriculum <span class="arrow">▼</span>
+          </button>
+        </div>
+        <div class="curriculum-panel">
+          <div class="curriculum-inner">
+            <h4>LL.M. International Commercial Law — Course Overview</h4>
+            <div class="curriculum-year">
+              <div class="curriculum-year-label">Year 1 — Semester 1</div>
+              <div class="course-list">
+                <div class="course-item"><span class="course-name">Comparative Property Law</span><span class="course-ec">6 EC</span></div>
+                <div class="course-item"><span class="course-name">International Contracts Law</span><span class="course-ec">6 EC</span></div>
+                <div class="course-item"><span class="course-name">Seminar Contracts Law: Contract Drafting</span><span class="course-ec">6 EC</span></div>
+                <div class="course-item"><span class="course-name">Comparative Private International Law</span><span class="course-ec">6 EC</span></div>
+              </div>
+            </div>
+            <div class="curriculum-year">
+              <div class="curriculum-year-label">Year 1 — Semester 2</div>
+              <div class="course-list">
+                <div class="course-item"><span class="course-name">International Commercial Dispute Settlement Law</span><span class="course-ec">6 EC</span></div>
+                <div class="course-item"><span class="course-name">Comparative Tort Law</span><span class="course-ec">6 EC</span></div>
+                <div class="course-item"><span class="course-name">Cross-border Commercial Transactions</span><span class="course-ec">6 EC</span></div>
+                <div class="course-item"><span class="course-name">Law in Practice</span><span class="course-ec">6 EC</span></div>
+                <div class="course-item"><span class="course-name">Master's Thesis</span><span class="course-ec">12 EC</span></div>
+              </div>
+            </div>
+            <p class="curriculum-note">
+              60 EC total · 12 months full-time · Language of instruction: English<br>
+              Programme covers all parts of private law — contracts, tort and property law — as well as private international law and international commercial dispute resolution.
+              <br><a href="https://www.rug.nl/masters/international-commercial-law/" target="_blank">View official programme page →</a>
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-dot"></div>
+        <div class="tl-date">Oct 2023 — Jan 2024</div>
+        <div class="tl-org">University of Ljubljana</div>
+        <div class="tl-role">Exchange Semester</div>
+        <div class="tl-location">Ljubljana, Slovenia</div>
+        <ul class="tl-bullets">
+          <li>Completed an international exchange with a focus on Slovenian family law, mergers and acquisitions, international and European social security law, European human rights law, and international criminal law.</li>
+          <li>Represented the University of Ljubljana at the 8th All-European International Humanitarian and Refugee Law Moot Court, developing advanced legal research, written advocacy, and oral pleading skills.</li>
+        </ul>
+        <div class="tl-badge-row">
+          <span class="tl-badge">International Exchange · Moot Court</span>
+        </div>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-dot"></div>
+        <div class="tl-date">Sep 2021 — Jul 2024</div>
+        <div class="tl-org">University of Groningen</div>
+        <div class="tl-role">LL.B. in International and European Law</div>
+        <div class="tl-location">Groningen, Netherlands · EQF Level 6</div>
+        <ul class="tl-bullets">
+          <li>Built a strong foundation in international and European law, with a focus on EU law, public international law, and comparative legal frameworks.</li>
+          <li>Gained in-depth knowledge of the functioning of EU institutions, legislative processes, and the interaction between national and supranational legal orders.</li>
+          <li>Developed strong legal research, analytical, and drafting skills through critical analysis of case law, legislation, and complex transnational legal issues.</li>
+        </ul>
+        <div class="tl-badge-row">
+          <span class="tl-badge">Bachelor's Degree · EQF 6</span>
+          <button class="curriculum-toggle" onclick="toggleCurriculum(this)">
+            View Full Curriculum <span class="arrow">▼</span>
+          </button>
+        </div>
+        <div class="curriculum-panel">
+          <div class="curriculum-inner">
+            <h4>LL.B. International and European Law — Course Overview</h4>
+            <div class="curriculum-year">
+              <div class="curriculum-year-label">Year 1 — Foundation</div>
+              <div class="course-list">
+                <div class="course-item"><span class="course-name">Introduction to Legal English and Research Skills</span><span class="course-ec">5 EC</span></div>
+                <div class="course-item"><span class="course-name">Law and Legal Skills: The Dutch Example</span><span class="course-ec">10 EC</span></div>
+                <div class="course-item"><span class="course-name">Criminal Law</span><span class="course-ec">10 EC</span></div>
+                <div class="course-item"><span class="course-name">Legal History</span><span class="course-ec">5 EC</span></div>
+                <div class="course-item"><span class="course-name">Contract and Tort Law</span><span class="course-ec">5 EC</span></div>
+                <div class="course-item"><span class="course-name">Introduction to International and European Law</span><span class="course-ec">10 EC</span></div>
+                <div class="course-item"><span class="course-name">Comparative Constitutional Law</span><span class="course-ec">10 EC</span></div>
+                <div class="course-item"><span class="course-name">Introduction to Technology Law</span><span class="course-ec">5 EC</span></div>
+              </div>
+            </div>
+            <div class="curriculum-year">
+              <div class="curriculum-year-label">Year 2 — Specialisation: International &amp; European Law</div>
+              <div class="course-list">
+                <div class="course-item"><span class="course-name">Law of the European Union</span><span class="course-ec">10 EC</span></div>
+                <div class="course-item"><span class="course-name">Property Law</span><span class="course-ec">5 EC</span></div>
+                <div class="course-item"><span class="course-name">Law, Power, and Politics</span><span class="course-ec">5 EC</span></div>
+                <div class="course-item"><span class="course-name">Public International Law</span><span class="course-ec">10 EC</span></div>
+                <div class="course-item"><span class="course-name">Administrative Law and Market Regulation</span><span class="course-ec">10 EC</span></div>
+                <div class="course-item"><span class="course-name">Research Seminar</span><span class="course-ec">10 EC</span></div>
+                <div class="course-item"><span class="course-name">Markets and Regulation</span><span class="course-ec">5 EC</span></div>
+                <div class="course-item"><span class="course-name">Private International Business Law</span><span class="course-ec">5 EC</span></div>
+              </div>
+            </div>
+            <div class="curriculum-year">
+              <div class="curriculum-year-label">Year 3 — Advanced &amp; Thesis (incl. Exchange Semester)</div>
+              <div class="course-list">
+                <div class="course-item"><span class="course-name">Semester Abroad — University of Ljubljana (Slovenia)</span><span class="course-ec">30 EC</span></div>
+                <div class="course-item"><span class="course-name">Commercial Dispute Resolution</span><span class="course-ec">5 EC</span></div>
+                <div class="course-item"><span class="course-name">Competition Law in the Digital Market</span><span class="course-ec">5 EC</span></div>
+                <div class="course-item"><span class="course-name">European Judicial Protection</span><span class="course-ec">5 EC</span></div>
+                <div class="course-item"><span class="course-name">The Contemporary Value(s) of International Law</span><span class="course-ec">5 EC</span></div>
+                <div class="course-item"><span class="course-name">Research Colloquium &amp; Bachelor's Thesis</span><span class="course-ec">10 EC</span></div>
+              </div>
+            </div>
+            <p class="curriculum-note">
+              180 EC total · 36 months full-time · Language of instruction: English · EQF Level 6<br>
+              Programme provides an international perspective across EU law, public international law, and comparative frameworks — without focusing on a single national legal system.
+              <br><a href="https://www.rug.nl/bachelors/international-and-european-law/" target="_blank">View official programme page →</a>
+            </p>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<hr class="divider"/>
+
+<!-- MOOT COURT -->
+<section id="mootcourt">
+  <div class="container">
+    <p class="section-label">Advocacy</p>
+    <h2 class="section-title">Moot Court &amp; <em>Competitions</em></h2>
+    <div class="moot-grid">
+
+      <div class="moot-card">
+        <div class="moot-year">May 2025</div>
+        <div class="moot-role">Judge</div>
+        <div class="moot-title">Baby Moot Court Competition — ELSA Groningen</div>
+        <p class="moot-desc">Assessed students' legal reasoning, advocacy skills, and application of law in simulated court proceedings, in a mock case involving the unauthorised use of celebrity voices by AI to generate content.</p>
+      </div>
+
+      <div class="moot-card">
+        <div class="moot-year">Apr 2025</div>
+        <div class="moot-role">Judge</div>
+        <div class="moot-title">Negotiation Competition — ELSA Groningen</div>
+        <p class="moot-desc">Evaluated negotiation strategies and communication effectiveness, providing structured, constructive feedback to participating student teams.</p>
+      </div>
+
+      <div class="moot-card">
+        <div class="moot-year">Nov 2024 — Feb 2025</div>
+        <div class="moot-role">Participant</div>
+        <div class="moot-title">Pax Moot Court — Private International Law</div>
+        <p class="moot-desc">Engaged in advanced legal research and oral advocacy on complex issues of private international law. Drafted written submissions and delivered pleadings before a panel of legal experts.</p>
+      </div>
+
+      <div class="moot-card">
+        <div class="moot-year">Oct — Nov 2023</div>
+        <div class="moot-role">Participant</div>
+        <div class="moot-title">8th All-European International Humanitarian &amp; Refugee Law Moot Court</div>
+        <p class="moot-desc">Represented the University of Ljubljana. Engaged in advanced legal research and oral advocacy on international humanitarian and refugee law in a high-pressure, competitive environment.</p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<hr class="divider"/>
+
+<!-- LANGUAGES -->
+<section id="languages">
+  <div class="container">
+    <p class="section-label">Languages &amp; Skills</p>
+    <h2 class="section-title">Language <em>Proficiency</em></h2>
+    <div class="lang-grid">
+
+      <div class="lang-card">
+        <div class="lang-name">Albanian</div>
+        <div class="lang-level">Mother Tongue</div>
+        <div class="lang-skills">
+          <div class="lang-skill-row">
+            <span class="lang-skill-name">All Skills</span>
+            <div class="lang-skill-bar"><div class="lang-skill-fill" style="width:100%"></div></div>
+            <span class="lang-skill-val">C2</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="lang-card">
+        <div class="lang-name">English</div>
+        <div class="lang-level">Proficient User</div>
+        <div class="lang-skills">
+          <div class="lang-skill-row">
+            <span class="lang-skill-name">Listening</span>
+            <div class="lang-skill-bar"><div class="lang-skill-fill" style="width:100%"></div></div>
+            <span class="lang-skill-val">C2</span>
+          </div>
+          <div class="lang-skill-row">
+            <span class="lang-skill-name">Reading</span>
+            <div class="lang-skill-bar"><div class="lang-skill-fill" style="width:100%"></div></div>
+            <span class="lang-skill-val">C2</span>
+          </div>
+          <div class="lang-skill-row">
+            <span class="lang-skill-name">Writing</span>
+            <div class="lang-skill-bar"><div class="lang-skill-fill" style="width:100%"></div></div>
+            <span class="lang-skill-val">C2</span>
+          </div>
+          <div class="lang-skill-row">
+            <span class="lang-skill-name">Speaking</span>
+            <div class="lang-skill-bar"><div class="lang-skill-fill" style="width:100%"></div></div>
+            <span class="lang-skill-val">C2</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="lang-card">
+        <div class="lang-name">Turkish</div>
+        <div class="lang-level">Independent User</div>
+        <div class="lang-skills">
+          <div class="lang-skill-row">
+            <span class="lang-skill-name">Listening</span>
+            <div class="lang-skill-bar"><div class="lang-skill-fill" style="width:67%"></div></div>
+            <span class="lang-skill-val">B2</span>
+          </div>
+          <div class="lang-skill-row">
+            <span class="lang-skill-name">Reading</span>
+            <div class="lang-skill-bar"><div class="lang-skill-fill" style="width:50%"></div></div>
+            <span class="lang-skill-val">B1</span>
+          </div>
+          <div class="lang-skill-row">
+            <span class="lang-skill-name">Writing</span>
+            <div class="lang-skill-bar"><div class="lang-skill-fill" style="width:50%"></div></div>
+            <span class="lang-skill-val">B1</span>
+          </div>
+          <div class="lang-skill-row">
+            <span class="lang-skill-name">Speaking</span>
+            <div class="lang-skill-bar"><div class="lang-skill-fill" style="width:67%"></div></div>
+            <span class="lang-skill-val">B2</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="lang-card">
+        <div class="lang-name">Dutch</div>
+        <div class="lang-level">Basic User</div>
+        <div class="lang-skills">
+          <div class="lang-skill-row">
+            <span class="lang-skill-name">All Skills</span>
+            <div class="lang-skill-bar"><div class="lang-skill-fill" style="width:16%"></div></div>
+            <span class="lang-skill-val">A1</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<hr class="divider"/>
+
+<!-- EXTRACURRICULAR -->
+<section id="extras">
+  <div class="container">
+    <p class="section-label">Beyond the Law</p>
+    <h2 class="section-title">Extracurricular <em>Activities</em></h2>
+    <div class="extras-grid">
+
+      <div class="extra-card">
+        <div class="extra-date">Jul 2022 — Feb 2026</div>
+        <div class="extra-title">Social Media Manager<br><span style="color:var(--muted);font-size:0.8rem;font-family:'DM Sans'">VOX Activewear</span></div>
+        <p class="extra-desc">Managed social media channels, creating and scheduling content to strengthen brand presence and engagement, while also providing customer support and assisting with event coordination and logistics.</p>
+      </div>
+
+      <div class="extra-card">
+        <div class="extra-date">Sep 2024 — Jul 2025</div>
+        <div class="extra-title">Director of Note-taking<br><span style="color:var(--muted);font-size:0.8rem;font-family:'DM Sans'">ELSA Groningen</span></div>
+        <p class="extra-desc">Recruited, coordinated, and supervised a team of note-takers for LLB and LLM courses, ensuring consistent academic support, editing, and enhancing the quality and accessibility of study materials.</p>
+      </div>
+
+      <div class="extra-card">
+        <div class="extra-date">Sep 2024 — Dec 2024</div>
+        <div class="extra-title">Buddy Network Law<br><span style="color:var(--muted);font-size:0.8rem;font-family:'DM Sans'">University of Groningen</span></div>
+        <p class="extra-desc">Provided guidance and support to four first-year students, assisting them in navigating academic, social, and administrative challenges during their transition into university life.</p>
+      </div>
+
+      <div class="extra-card">
+        <div class="extra-date">Sep 2023 — Aug 2024</div>
+        <div class="extra-title">Marketing Committee Member<br><span style="color:var(--muted);font-size:0.8rem;font-family:'DM Sans'">ELSA Groningen</span></div>
+        <p class="extra-desc">Developed and executed promotional strategies supporting the Professional Development and Academic Activities Committees, increasing event visibility and student engagement.</p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-name">Sintia Tërshana</div>
+  <div class="footer-links">
+    <a href="#about">About</a>
+    <a href="#experience">Experience</a>
+    <a href="#education">Education</a>
+    <a href="#mootcourt">Advocacy</a>
+  </div>
+  <div class="footer-contact">
+    <a href="mailto:sintia.tershana@gmail.com">sintia.tershana@gmail.com</a>
+    &nbsp;·&nbsp;
+    <a href="https://www.linkedin.com/in/sintia-tershana-756707328/" target="_blank">LinkedIn ↗</a>
+  </div>
+</footer>
+
+<!-- MOBILE MENU -->
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#about" onclick="closeMenu()">About</a>
+  <a href="#experience" onclick="closeMenu()">Experience</a>
+  <a href="#education" onclick="closeMenu()">Education</a>
+  <a href="#mootcourt" onclick="closeMenu()">Advocacy</a>
+  <a href="#languages" onclick="closeMenu()">Skills</a>
+  <div class="mobile-menu-actions">
+    <a href="https://www.linkedin.com/in/sintia-tershana-756707328/" target="_blank" onclick="closeMenu()">LinkedIn ↗</a>
+    <a href="#" onclick="closeMenu(); openModal(); return false;">Get in Touch</a>
+  </div>
+</div>
+
+<!-- CONTACT MODAL -->
+<div class="modal-overlay" id="contactModal" onclick="handleOverlayClick(event)">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal()">✕</button>
+    <p class="modal-label">Contact</p>
+    <h2 class="modal-title">Let's get<br>in touch</h2>
+    <div class="modal-options">
+      <a href="mailto:sintia.tershana@gmail.com" class="modal-option">
+        <div class="modal-option-icon">✉</div>
+        <div class="modal-option-text">
+          <div class="modal-option-label">Email</div>
+          <div class="modal-option-val">sintia.tershana@gmail.com</div>
+        </div>
+        <span class="modal-option-arrow">→</span>
+      </a>
+      <a href="tel:+31634413686" class="modal-option">
+        <div class="modal-option-icon">☎</div>
+        <div class="modal-option-text">
+          <div class="modal-option-label">Phone</div>
+          <div class="modal-option-val">(+31) 634 413 686</div>
+        </div>
+        <span class="modal-option-arrow">→</span>
+      </a>
+      <a href="https://www.linkedin.com/in/sintia-tershana-756707328/" target="_blank" class="modal-option">
+        <div class="modal-option-icon">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/>
+          </svg>
+        </div>
+        <div class="modal-option-text">
+          <div class="modal-option-label">LinkedIn</div>
+          <div class="modal-option-val">sintia-tershana-756707328</div>
+        </div>
+        <span class="modal-option-arrow">↗</span>
+      </a>
+      <a href="Tershana_CV.pdf" download="Sintia_Tershana_CV.pdf" class="modal-option">
+        <div class="modal-option-icon">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+            <polyline points="7 10 12 15 17 10"/>
+            <line x1="12" y1="15" x2="12" y2="3"/>
+          </svg>
+        </div>
+        <div class="modal-option-text">
+          <div class="modal-option-label">Download CV</div>
+          <div class="modal-option-val">Sintia_Tershana_CV.pdf</div>
+        </div>
+        <span class="modal-option-arrow">↓</span>
+      </a>
+    </div>
+  </div>
+</div>
+
+<script>
+  // Modal
+  function openModal() {
+    document.getElementById('contactModal').classList.add('open');
+    document.body.style.overflow = 'hidden';
+  }
+  function closeModal() {
+    document.getElementById('contactModal').classList.remove('open');
+    document.body.style.overflow = '';
+  }
+  function handleOverlayClick(e) {
+    if (e.target === document.getElementById('contactModal')) closeModal();
+  }
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') { closeModal(); closeMenu(); } });
+
+  // Mobile menu
+  function toggleMenu() {
+    const menu = document.getElementById('mobileMenu');
+    const btn = document.getElementById('hamburger');
+    menu.classList.toggle('open');
+    btn.classList.toggle('open');
+    document.body.style.overflow = menu.classList.contains('open') ? 'hidden' : '';
+  }
+  function closeMenu() {
+    document.getElementById('mobileMenu').classList.remove('open');
+    document.getElementById('hamburger').classList.remove('open');
+    document.body.style.overflow = '';
+  }
+
+  // Curriculum toggle
+  function toggleCurriculum(btn) {
+    btn.classList.toggle('open');
+    const row = btn.closest('.tl-badge-row');
+    const panel = row.nextElementSibling;
+    panel.classList.toggle('open');
+  }
+
+  // Smooth scroll offset for fixed nav
+  document.querySelectorAll('a[href^="#"]').forEach(a => {
+    a.addEventListener('click', e => {
+      const target = document.querySelector(a.getAttribute('href'));
+      if (target) {
+        e.preventDefault();
+        const offset = 72;
+        window.scrollTo({ top: target.offsetTop - offset, behavior: 'smooth' });
+      }
+    });
+  });
+
+  // Fade-in on scroll
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.style.opacity = '1';
+        e.target.style.transform = 'translateY(0)';
+        observer.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll('.tl-item, .moot-card, .lang-card, .extra-card').forEach(el => {
+    el.style.opacity = '0';
+    el.style.transform = 'translateY(20px)';
+    el.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+    observer.observe(el);
+  });
+</script>
+</body>
+</html>
