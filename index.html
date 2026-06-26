@@ -185,9 +185,20 @@
   }
   .btn-linkedin-hero:hover { color: var(--gold); }
 
-  .hero-right {
-    position: relative;
+  .hero-mobile-photo {
+    display: none;
+    width: 120px; height: 120px;
+    border-radius: 50%;
     overflow: hidden;
+    border: 2px solid var(--gold);
+    margin-bottom: 28px;
+    flex-shrink: 0;
+  }
+  .hero-mobile-photo img {
+    width: 100%; height: 100%;
+    object-fit: cover;
+    object-position: center top;
+    filter: grayscale(15%) brightness(0.85);
   }
   .hero-right::before {
     content: '';
@@ -736,6 +747,7 @@
 
     .hero { grid-template-columns: 1fr; min-height: auto; padding-top: 0; }
     .hero-right { display: none; }
+    .hero-mobile-photo { display: block; }
     .hero-left { padding: 110px 24px 60px; }
     .hero-tagline { max-width: 100%; }
     .hero-stats { flex-wrap: wrap; gap: 20px; }
@@ -808,6 +820,9 @@
 <!-- HERO -->
 <section class="hero">
   <div class="hero-left">
+    <div class="hero-mobile-photo">
+      <img src="images/SintiaCV.jpg" alt="Sintia Tërshana"/>
+    </div>
     <p class="hero-eyebrow">Legal Professional · International Law</p>
     <h1 class="hero-name">Sintia<br><em>Tërshana</em></h1>
     <p class="hero-tagline">LL.M. graduate in International Commercial Law with a focus on cross-border transactions, private international law, and EU regulatory frameworks.</p>
@@ -817,8 +832,8 @@
         <span class="stat-label">Groningen</span>
       </div>
       <div>
-        <span class="stat-val">5+</span>
-        <span class="stat-label">Studying years</span>
+        <span class="stat-val">3+</span>
+        <span class="stat-label">Years experience</span>
       </div>
       <div>
         <span class="stat-val">4</span>
